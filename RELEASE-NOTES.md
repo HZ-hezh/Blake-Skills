@@ -1,11 +1,10 @@
-# Blake UI Motion 1.0.0
+# Blake UI Motion 1.0.1
 
-First numbered stable release, building on the previously published unversioned skill.
+Focused refinement of the existing 1.0.0 skill; no installer or dependency changes.
 
-- Three context-sensitive modes: initial design, bold redesign of existing products, and implementation of an approved direction.
-- Source-linked visual and motion references, responsive layout and interaction decision guidance, separate sanitized project cases.
-- Interactive native-web motion lab and example workflows; no runtime design dependency.
-- Versioned, checksum-verified release packaging and cross-platform installer/update controls.
-- Existing business logic, accessibility, interruption handling and approved designs remain acceptance gates.
+- Adds advanced guidance for tap/hold intent separation, reversible progress and re-entry, spatial surface deformation, and a distance-driven resonance field.
+- Clarifies how to preserve a lightweight frequent action, stage a stronger user-chosen feedback, and gate it on real durable business success.
+- Adds measured-performance guidance: cached texture, bounded rendering, actual frame timing, and clean cancellation.
+- Updates the separately maintained sanitized check-in case to reflect the approved dual-intent harmonic animation; its parameters are not universal defaults.
 
-See README and the installation guide for prerequisites, upgrade, rollback and opt-in unattended checks. A successful installer check does not imply a particular AI client generated a satisfactory design. Review actual visuals and behavior before modifying a production project.
+Installation and rollback remain unchanged. Prototype timing is not evidence of production or physical-device performance. Review the actual visual and business behavior before deployment.

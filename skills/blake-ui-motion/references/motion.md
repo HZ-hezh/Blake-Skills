@@ -27,6 +27,10 @@
 - 原生框架或现有 CSS transition、Web Animations API 可满足就不用新依赖。React 已有 Motion 时可用其 layout/layoutId、drag、spring；复杂 DOM FLIP/时间线且已有 GSAP 时用其 Flip；设计型矢量交互与已有 Rive 状态资源可用 state machine。不要用三种引擎控制同一属性。不支持 CSS View Transition 等能力时检测并降级为直接切换/轻淡入。
 - 平台动效偏好和性能：检测减少动态效果，取消空间位移、惯性和强调效果，保留必要状态提示；CSS 优先 transform/opacity，避免持续重排、大半径模糊、高成本遮罩，限制动画循环，后台/结束清理。若无高性能能力，仍保证功能和清晰焦点。
 
+## 进阶场景
+
+双意图点击/长按、可逆进度、形变纹理与随波共鸣详见 [gesture-resonance.md](gesture-resonance.md)；按需加载，不改变普通高频控件的轻反馈默认。
+
 ## 实测（不凭导出帧率）
 
 打开 [动效实验室](../assets/motion-lab.html)，选择需要的原语并用切换/重播/拖拽体验，不把展品样式强加给正式项目。关键验收看实际交互的起点、中间、峰值、末端以及快速反向；至少重复两轮，检查连点、取消、拖拽越界、缩放、返回位置、焦点、数据结果和错误重试。减弱动效/低性能时可操作；在目标设备录屏或性能工具测延迟/长任务/掉帧，不能把 CSS 时长或导出帧率作为运行性能证据。具体技术来源按需见 [sources.md](sources.md)。
