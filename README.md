@@ -1,6 +1,6 @@
 # Blake Skills
 
-可复用、跨模型的 AI 技能库。当前正式版本 **blake-ui-motion v1.0.1**（强化手势空间变换、共鸣、性能验收）。
+可复用、跨模型的 AI 技能库。当前正式版本 **blake-ui-motion v1.0.2**（通用六步成稿闭环，保留进阶手势与性能验收）。
 
 ## blake-ui-motion
 
