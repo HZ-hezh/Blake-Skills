@@ -1,7 +1,7 @@
 interface:
   display_name: Blake 界面与动效设计
-  short_description: 按产品选风格和排版，用关键交互验证审美，减少重复生成与返工
-  default_prompt: 用 $blake-ui-motion 根据用户、内容与平台选择布局和视觉语言，先验证最重要的一屏和一个动作。
+  short_description: 从想法设计界面、大胆重构排版及高级动效，用交互原型减少返工
+  default_prompt: 用 $blake-ui-motion 判断新建、重构或定稿实施模式，选择合适的视觉和动效，先用真实可操作原型验证关键任务。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

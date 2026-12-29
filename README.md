@@ -1,32 +1,55 @@
 # Blake Skills
 
-[blake-ui-motion](skills/blake-ui-motion/SKILL.md) 用于界面设计、排版、动效、原型评审与开发交接。根据受众、设备、信息密度和已有参考选择视觉方向。可以设计密集的仓储看板、活泼的活动页或克制的记录工具。
+可复用、跨模型的 AI 技能库。当前正式版本 **blake-ui-motion v1.0.0**（首个编号版本，继承已有未编号版本的能力）。
 
-## Windows 安装与更新
+## blake-ui-motion
 
-1. [下载完整仓库](https://github.com/HZ-hezh/Blake-Skills/archive/refs/heads/main.zip)，解压后双击 **Install.cmd**。它使用同目录的技能 ZIP，支持离线安装，无需 Git、Python 或管理员权限。
-2. 保留解压后的目录。以后双击 **Update.cmd**，按需从本仓库 main 下载最新的 blake-ui-motion.zip。只更新该技能，内容相同会跳过。启动器或包结构改变时重新下载完整仓库。
-3. 默认安装到用户目录下的 `.agents/skills/blake-ui-motion`。新开会话，在 Codex 或 Antigravity 中查看技能列表，要求使用 blake-ui-motion 完成一次小任务。检查实际加载路径，避免在多个目录重复安装。
+从产品目标出发设计、重构和打磨 UI/UX 与交互动效。并不要求 Apple、黑白或任何固定风格。
 
-两个入口调用 install.ps1。若设备策略阻止 PowerShell 脚本，按组织要求处理，或将技能 ZIP 中的 blake-ui-motion 文件夹手动放到目标技能目录。自定义安装位置时，在 PowerShell 运行下列命令，将路径改为实际技能根目录。
+| 模式 | 最简调用示例 |
+|---|---|
+| 从 0 到 1 | 用 blake-ui-motion 设计这个产品，先给可操作的设计与动效方案，推荐最适合的一套。 |
+| 现有项目重构 | 用 blake-ui-motion 大胆重构这个页面，保留全部业务，先展示高完成度交互预览与新旧对比。 |
+| 已有定稿 | 用 blake-ui-motion 按已确认的设计与动效直接实现，保留业务并实测。 |
+
+[主技能](skills/blake-ui-motion/SKILL.md) · [交互动效实验室（下载后本地打开）](skills/blake-ui-motion/assets/motion-lab.html) · [项目经验（独立、按需引用）](projects/blake-checkin/README.md)
+
+## 安装与更新
+
+从 [正式 Release](https://github.com/HZ-hezh/Blake-Skills/releases/latest) 下载 `Blake-Skills-install.zip`，解压至稳定目录。Windows 双击 Install.cmd，后续双击 Update.cmd；macOS/Linux 运行 `bash install.sh`。需要 Python 3.9+（仅标准库，不自动安装运行时）。选定 AI、全局/项目安装、版本查询、卸载、回滚的完整说明见 [安装手册](INSTALL.md)。
+
+在解压目录运行：
 
 ```powershell
-.\install.ps1 -SkillsDir 'D:\example\.agents\skills'
-.\install.ps1 -Update -SkillsDir 'D:\example\.agents\skills'
+.\install.ps1 -Action install
+.\install.ps1 -Action update
+.\install.ps1 -Action auto-enable
+.\install.ps1 -Action auto-disable
 ```
 
-- 替换已知旧版前，在技能根目录的同级目录 `.blake-skills` 保存备份和版本指纹。手工安装的旧版仅自动识别原始 ab6e84e 版本。未知副本或本地修改会停止更新，先比对并移出自定义副本。恢复时将当前副本移出扫描目录，再将备份目录改名为 blake-ui-motion 放回。
-- 更新时仅从固定地址下载技能包，检查文件清单、大小和名称。指纹用于判断本地差异，不提供发布者签名验证。只安装信任的版本。
-- [Codex 技能说明](https://developers.openai.com/codex/skills) · [Antigravity 技能说明](https://antigravity.google/docs/skills/)
+```sh
+sh install.sh install
+sh install.sh update
+sh install.sh auto-enable
+sh install.sh auto-disable
+```
 
-## ChatGPT / dot
+- 更新器仅读取正式 Release 稳定版本和配套 SHA256 校验文件。安装前检查版本及内容，备份后替换；不默默覆盖用户修改，不访问账号凭据。
+- 自动更新需主动启用，在系统支持的情况下每天至多检查一次，不在 AI 的每次对话里执行。离线仍可使用已安装内容。
+- 已安装的其他副本不会因 GitHub 推送自动改变。完成安装后重启目标客户端、检查真实发现路径；避免同一个客户端加载多个同名版本。兼容环境以安装手册的官方目录依据和实际检测结果为准。
+- ChatGPT 和其他支持技能上传的客户端直接下载 [技能 ZIP](https://github.com/HZ-hezh/Blake-Skills/releases/latest/download/blake-ui-motion.zip) 并导入。云端技能不由本机安装器自动写入。
 
-下载 [blake-ui-motion.zip](blake-ui-motion.zip)，在支持技能导入的客户端上传。已安装的云端副本需单独更新。Windows 启动器仅管理本机目录。
+## 开发与验证
 
-## 项目经验
+源码在 `skills/blake-ui-motion/`，新技能放在 `skills/<name>/`，项目专属资料与通用入口分离。不要提交私人项目文件、真实照片、账号资料或缓存。
 
-[照片打卡项目](projects/blake-checkin/README.md) 独立保存，仅在相关项目中按需作为上下文提供。通用技能包不含项目案例、照片、业务数据或旧交接文档。
+```bash
+python tools/package.py                 # 重建确定性 ZIP 与 SHA256SUMS
+python tools/package.py --check --bundle
+```
 
-## 发布
+修改后同步更新 VERSION、归档及发布说明；CI 验证成功后从 main 执行 Publish verified release 工作流。已有版本禁止覆盖，发布新版本。更新器消费 Release 资产而不是 main 中正在开发的版本。SHA256 能检查完整性，但不是独立的作者签名。
 
-以 skills/blake-ui-motion 下的文件为准。运行 `python tools/package.py` 校验目录并重建技能 ZIP。修改文件结构时同时调整打包清单和安装器。提交至 main 后，使用 GitHub Actions 自动重建有差异的 ZIP。若未启用 Actions、写入受限或分支受保护，请手工重建 ZIP 并将其与源文件一起提交。已有客户端仍需主动更新。
+## 验收边界
+
+“安装成功”不等于“任何模型都必然生成完美设计”。先以真实预览和实测行为验证审美与业务，再进入正式项目；未连接的设备和客户端不得写成已验证。
