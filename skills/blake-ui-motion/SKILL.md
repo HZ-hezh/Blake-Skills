@@ -29,7 +29,7 @@ description: 从想法设计新产品 UI/UX，或大胆重构现有 App、小程
 
 - 选风格、定布局、适配设备：读 [layout.md](references/layout.md) 中对应任务；前期需要参考时才读 [sources.md](references/sources.md)，按产品研究 1–3 个直接相关来源。不要每次联网扫描全部参考。
 - 重构复杂组件或诊断臃肿页面：读 [restructure.md](references/restructure.md)，只看对应组件与对照方法。
-- 手势、转场、动画：读 [motion.md](references/motion.md) 中与意图相关的行；可打开离线 [动效实验室](assets/motion-lab.html) 先试动作，不把演示栈强加给项目。
+- 手势、转场、动画：读 [motion.md](references/motion.md) 中与意图相关的行；复杂可逆手势、空间形变、传播共鸣及卡顿纠偏再读 [gesture-resonance.md](references/gesture-resonance.md)。可打开离线 [动效实验室](assets/motion-lab.html) 先试动作，不把演示栈强加给项目。
 - 不把项目专属偏好、原型或真实资料加载为全局规则。用户主动给出该项目案例时只依据与任务相关的部分。
 
 ## 验收约束
