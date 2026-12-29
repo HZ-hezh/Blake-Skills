@@ -16,7 +16,23 @@
 
 ## 安装与更新
 
-从 [正式 Release](https://github.com/HZ-hezh/Blake-Skills/releases/latest) 下载 `Blake-Skills-install.zip`，解压至稳定目录。Windows 双击 Install.cmd，后续双击 Update.cmd；macOS/Linux 运行 `bash install.sh`。运行环境、选定 AI、全局/项目安装、版本查询、卸载、回滚及开启/关闭自动检查的完整命令见 [安装手册](INSTALL.md)。
+从 [正式 Release](https://github.com/HZ-hezh/Blake-Skills/releases/latest) 下载 `Blake-Skills-install.zip`，解压至稳定目录。Windows 双击 Install.cmd，后续双击 Update.cmd；macOS/Linux 运行 `bash install.sh`。需要 Python 3.9+（仅标准库，不自动安装运行时）。选定 AI、全局/项目安装、版本查询、卸载、回滚的完整说明见 [安装手册](INSTALL.md)。
+
+在解压目录运行：
+
+```powershell
+.\install.ps1 -Action install
+.\install.ps1 -Action update
+.\install.ps1 -Action auto-enable
+.\install.ps1 -Action auto-disable
+```
+
+```sh
+sh install.sh install
+sh install.sh update
+sh install.sh auto-enable
+sh install.sh auto-disable
+```
 
 - 更新器仅读取正式 Release 稳定版本和配套 SHA256 校验文件。安装前检查版本及内容，备份后替换；不默默覆盖用户修改，不访问账号凭据。
 - 自动更新需主动启用，在系统支持的情况下每天至多检查一次，不在 AI 的每次对话里执行。离线仍可使用已安装内容。
