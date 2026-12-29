@@ -1,10 +1,10 @@
-# Blake UI Motion 1.0.1
+# Blake UI Motion 1.0.2
 
-Focused refinement of the existing 1.0.0 skill; no installer or dependency changes.
+A workflow-focused refinement of 1.0.1. It preserves all layout, motion and performance references and the separately maintained project cases.
 
-- Adds advanced guidance for tap/hold intent separation, reversible progress and re-entry, spatial surface deformation, and a distance-driven resonance field.
-- Clarifies how to preserve a lightweight frequent action, stage a stronger user-chosen feedback, and gate it on real durable business success.
-- Adds measured-performance guidance: cached texture, bounded rendering, actual frame timing, and clean cancellation.
-- Updates the separately maintained sanitized check-in case to reflect the approved dual-intent harmonic animation; its parameters are not universal defaults.
+- One skill, one internal execution chain: align goals, inspect the actual baseline and relevant references, make design decisions, build a high-fidelity interactive first draft, self-check and correct, deliver and converge by feedback.
+- Select the relevant mode and references automatically. Ask only a consequential unresolved question, proceed on reasonable assumptions, and show materially different options inside one prototype only when needed.
+- Prioritize information architecture, actual movement and evidence, not decorative variations or repeated prompts. Reuse approved work and only revise the affected axis of feedback.
+- Keeps the 1.0.1 gesture, continuous deformation, harmonic response and performance guidance intact. No new dependencies, installer or project-specific universal rules.
 
-Installation and rollback remain unchanged. Prototype timing is not evidence of production or physical-device performance. Review the actual visual and business behavior before deployment.
+The workflow reduces avoidable rounds, but no skill can guarantee a subjective result on every model without visual acceptance. Real implementation and target-device verification are still required.
