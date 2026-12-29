@@ -1,0 +1,26 @@
+name: Refresh skill ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['skills/blake-ui-motion/**', 'tools/package.py', '.github/workflows/package.yml']
+permissions:
+  contents: write
+concurrency:
+  group: package-main
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/package.py
+      - name: Commit only changed archive
+        run: |
+          git add -- blake-ui-motion.zip
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh blake-ui-motion.zip'
+          git push origin HEAD:main

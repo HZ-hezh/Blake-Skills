@@ -1,60 +1,32 @@
 # Blake Skills
 
-Blake 的 AI 技能集合。把可复用的方法整理为独立的 Agent Skills，按任务加载，避免重复规则与上下文。
+[blake-ui-motion](skills/blake-ui-motion/SKILL.md) 用于界面设计、排版、动效、原型评审与开发交接。根据受众、设备、信息密度和已有参考选择视觉方向。可以设计密集的仓储看板、活泼的活动页或克制的记录工具。
 
-## 技能列表
+## Windows 安装与更新
 
-| 技能 | 用途 | 下载 |
-| --- | --- | --- |
-| [blake-ui-motion](skills/blake-ui-motion/SKILL.md) | 根据产品选择 UI 布局、视觉风格与动画；减少返工；用可视化证据验收 | [ZIP](blake-ui-motion.zip) |
+1. [下载完整仓库](https://github.com/HZ-hezh/Blake-Skills/archive/refs/heads/main.zip)，解压后双击 **Install.cmd**。它使用同目录的技能 ZIP，支持离线安装，无需 Git、Python 或管理员权限。
+2. 保留解压后的目录。以后双击 **Update.cmd**，按需从本仓库 main 下载最新的 blake-ui-motion.zip。只更新该技能，内容相同会跳过。启动器或包结构改变时重新下载完整仓库。
+3. 默认安装到用户目录下的 `.agents/skills/blake-ui-motion`。新开会话，在 Codex 或 Antigravity 中查看技能列表，要求使用 blake-ui-motion 完成一次小任务。检查实际加载路径，避免在多个目录重复安装。
 
-## 使用方法
-
-### ChatGPT / Dot
-
-下载上面的技能 ZIP。在 ChatGPT 支持上传技能的工作区，打开 Skills → Add → Upload，选择 ZIP。当前 Dot 如果已安装该技能，直接使用，无需重复上传。手动调用或在聊天中提出 UI 设计、排版、动效需求即可让支持技能的客户端按匹配规则加载。
-
-### Windows：Codex 与 Antigravity
-
-在 PowerShell 执行（需要 Git；只安装这一项，不安装其他技能）：
+两个入口调用 install.ps1。若设备策略阻止 PowerShell 脚本，按组织要求处理，或将技能 ZIP 中的 blake-ui-motion 文件夹手动放到目标技能目录。自定义安装位置时，在 PowerShell 运行下列命令，将路径改为实际技能根目录。
 
 ```powershell
-git clone https://github.com/HZ-hezh/Blake-Skills.git
-$dest = Join-Path $HOME '.agents/skills'
-New-Item -ItemType Directory -Force $dest | Out-Null
-Copy-Item -Path '.\Blake-Skills\skills\blake-ui-motion' -Destination $dest -Recurse
+.\install.ps1 -SkillsDir 'D:\example\.agents\skills'
+.\install.ps1 -Update -SkillsDir 'D:\example\.agents\skills'
 ```
 
-确认 `$HOME\.agents\skills\blake-ui-motion\SKILL.md` 存在。重新打开会话并检查技能列表。也可把整个技能目录放入项目的 `.agents/skills/`，仅给该项目使用。已有同名技能时，先备份并比对，再替换整目录，避免旧参考文件残留。不要重复安装到多个全局目录。
+- 替换已知旧版前，在技能根目录的同级目录 `.blake-skills` 保存备份和版本指纹。手工安装的旧版仅自动识别原始 ab6e84e 版本。未知副本或本地修改会停止更新，先比对并移出自定义副本。恢复时将当前副本移出扫描目录，再将备份目录改名为 blake-ui-motion 放回。
+- 更新时仅从固定地址下载技能包，检查文件清单、大小和名称。指纹用于判断本地差异，不提供发布者签名验证。只安装信任的版本。
+- [Codex 技能说明](https://developers.openai.com/codex/skills) · [Antigravity 技能说明](https://antigravity.google/docs/skills/)
 
-- Codex：在聊天输入 `$blake-ui-motion` 并描述任务，也可在技能选择器中选取。
-- Antigravity：输入 `/blake-ui-motion` 并描述任务，或直接提出匹配的需求。
-- 其他 Agent Skills 兼容工具：按工具的技能目录规则复制整个文件夹。
+## ChatGPT / dot
 
-安装不等于执行成功；以目标客户端确实找到技能并在真实任务中采用为准。
+下载 [blake-ui-motion.zip](blake-ui-motion.zip)，在支持技能导入的客户端上传。已安装的云端副本需单独更新。Windows 启动器仅管理本机目录。
 
-### 示例
+## 项目经验
 
-> 使用 blake-ui-motion 优化这个 App 的首页排版和动画。先保留功能与已确认的参考，做出可点击的预览。方向确认后再改正式项目，用录屏和测试验证。
+[照片打卡项目](projects/blake-checkin/README.md) 独立保存，仅在相关项目中按需作为上下文提供。通用技能包不含项目案例、照片、业务数据或旧交接文档。
 
-> 使用 blake-ui-motion 设计仓储看板。优先信息密度和异常识别，不要套用打卡 App 的配色或动画。
+## 发布
 
-## 仓库结构
-
-```
-Blake-Skills/
-├── README.md
-├── skills/
-│   └── blake-ui-motion/
-│       ├── SKILL.md
-│       └── references/
-│           ├── layout.md
-│           ├── motion.md
-│           ├── handoff.md
-│           └── checkin.md
-└── blake-ui-motion.zip
-```
-
-以后新增技能：在 `skills/` 下创建独立文件夹，保持 `SKILL.md` 与所引用文件完整，更新表格和对应 ZIP。每次更新源文件后同步重打 ZIP；已安装的客户端需要更新副本，不会因为 GitHub 提交自动同步。
-
-官方文档：[ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Codex Skills](https://developers.openai.com/codex/skills) · [Antigravity Skills](https://antigravity.google/docs/skills/)
+以 skills/blake-ui-motion 下的文件为准。运行 `python tools/package.py` 校验目录并重建技能 ZIP。修改文件结构时同时调整打包清单和安装器。提交至 main 后，使用 GitHub Actions 自动重建有差异的 ZIP。若未启用 Actions、写入受限或分支受保护，请手工重建 ZIP 并将其与源文件一起提交。已有客户端仍需主动更新。

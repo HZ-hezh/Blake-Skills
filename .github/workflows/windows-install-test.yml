@@ -1,0 +1,70 @@
+name: Test Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['skills/blake-ui-motion/**', 'install.ps1', 'Install.cmd', 'Update.cmd', 'blake-ui-motion.zip', '.github/workflows/windows-install-test.yml']
+permissions:
+  contents: read
+jobs:
+  installation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test clean install, online upgrade, idempotence and local protection
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('Blake Skills QA ' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $name = 'blake-ui-motion'
+          $source = Join-Path $PWD "skills/$name"
+          function Assert-Skill([string]$actual, [string]$expected) {
+              $ea = @(Get-ChildItem -LiteralPath $expected -File -Force -Recurse)
+              $aa = @(Get-ChildItem -LiteralPath $actual -File -Force -Recurse)
+              if ($ea.Count -ne $aa.Count) { throw 'File count mismatch' }
+              foreach ($f in $ea) {
+                  $p = Join-Path $actual $f.FullName.Substring($expected.Length + 1)
+                  if (!(Test-Path -LiteralPath $p) -or ((Get-Content -Raw -LiteralPath $p).Replace("`r`n", "`n") -cne (Get-Content -Raw -LiteralPath $f.FullName).Replace("`r`n", "`n"))) { throw "Mismatch: $p" }
+              }
+          }
+          $download = Join-Path $root 'online.zip'
+          $remote = 'https://raw.githubusercontent.com/HZ-hezh/Blake-Skills/main/blake-ui-motion.zip'
+          $expectedHash = (Get-FileHash .\blake-ui-motion.zip).Hash
+          for ($i = 0; $i -lt 4; $i++) {
+              Invoke-WebRequest -UseBasicParsing -Uri $remote -OutFile $download -TimeoutSec 60
+              if ((Get-FileHash $download).Hash -eq $expectedHash) { break }
+              Start-Sleep -Seconds 10
+          }
+          if ((Get-FileHash $download).Hash -ne $expectedHash) { throw 'Public online ZIP differs from checkout' }
+          Write-Host 'PASS public online ZIP matches checkout'
+          $fresh = Join-Path $root 'fresh/skills'
+          & .\install.ps1 -SkillsDir $fresh
+          Assert-Skill (Join-Path $fresh $name) $source
+          Write-Host 'PASS first installation'
+          & .\install.ps1 -Update -SkillsDir $fresh
+          Assert-Skill (Join-Path $fresh $name) $source
+          if (@(Get-ChildItem (Join-Path $root 'fresh/.blake-skills') -Directory -Filter 'backup-*').Count -ne 0) { throw 'Duplicate update created backup' }
+          Write-Host 'PASS repeat update'
+          $oldWorktree = Join-Path $root 'legacy checkout'
+          git worktree add --detach $oldWorktree ab6e84e32392a4faf87270d4f3c6071f591683da
+          if ($LASTEXITCODE -ne 0) { throw 'Legacy worktree unavailable' }
+          $oldSource = Join-Path $oldWorktree "skills/$name"
+          $legacy = Join-Path $root 'legacy/skills'
+          New-Item -ItemType Directory -Path $legacy | Out-Null
+          Copy-Item -LiteralPath $oldSource -Destination (Join-Path $legacy $name) -Recurse
+          & .\install.ps1 -Update -SkillsDir $legacy
+          Assert-Skill (Join-Path $legacy $name) $source
+          $backups = @(Get-ChildItem (Join-Path $root 'legacy/.blake-skills') -Directory -Filter 'backup-*')
+          if ($backups.Count -ne 1) { throw 'Expected exactly one upgrade backup' }
+          Assert-Skill $backups[0].FullName $oldSource
+          Write-Host 'PASS legacy online upgrade and exact backup'
+          $edited = Join-Path (Join-Path $legacy $name) 'SKILL.md'
+          Add-Content -LiteralPath $edited -Value 'LOCAL QA EDIT'
+          $before = (Get-FileHash $edited).Hash
+          $refused = $false
+          try { & .\install.ps1 -Update -SkillsDir $legacy } catch { if ($_.Exception.Message -like '*Local changes or unknown copy*') { $refused = $true } else { throw } }
+          if (!$refused -or (Get-FileHash $edited).Hash -ne $before) { throw 'Local edit not protected' }
+          Write-Host 'PASS local modification preserved'
