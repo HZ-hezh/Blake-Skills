@@ -1,10 +1,11 @@
-# Blake UI Motion 1.0.2
+# Blake UI Motion 1.0.3
 
-A workflow-focused refinement of 1.0.1. It preserves all layout, motion and performance references and the separately maintained project cases.
+A creative-direction and convergence update, grounded in a multi-round interaction-design review.
 
-- One skill, one internal execution chain: align goals, inspect the actual baseline and relevant references, make design decisions, build a high-fidelity interactive first draft, self-check and correct, deliver and converge by feedback.
-- Select the relevant mode and references automatically. Ask only a consequential unresolved question, proceed on reasonable assumptions, and show materially different options inside one prototype only when needed.
-- Prioritize information architecture, actual movement and evidence, not decorative variations or repeated prompts. Reuse approved work and only revise the affected axis of feedback.
-- Keeps the 1.0.1 gesture, continuous deformation, harmonic response and performance guidance intact. No new dependencies, installer or project-specific universal rules.
+- Resolve actual artifact identity and freeze approved properties before editing. Design boldly within the requested scope.
+- Explore materially different mechanisms (not just surface variations) and use the same interactive context to evaluate them. Stop repeated parameter tweaks after two unaccepted attempts, recalibrate the underlying action semantics.
+- Independently verify perceptual continuity, visible source/target, layer occlusion, actual footage and business correctness. Keep hold duration, preview cadence and release propagation independently adjustable.
+- Include a reusable material-transfer primitive and an optional deterministic scope guard, plus a separate anonymized project case.
+- Preserve existing layout, restructuring, gesture, performance and installer capabilities. No new runtime dependencies; no private project assets or arbitrary cross-project style defaults.
 
-The workflow reduces avoidable rounds, but no skill can guarantee a subjective result on every model without visual acceptance. Real implementation and target-device verification are still required.
+Visual taste remains subjective; the skill does not guarantee one-round acceptance or true-device performance without evidence.

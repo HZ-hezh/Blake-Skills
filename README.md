@@ -1,6 +1,6 @@
 # Blake Skills
 
-可复用、跨模型的 AI 技能库。当前正式版本 **blake-ui-motion v1.0.2**（通用六步成稿闭环，保留进阶手势与性能验收）。
+可复用、跨模型的 AI 技能库。当前正式版本 **blake-ui-motion v1.0.3**（大胆创意机制、证据关口和返工止损，保留进阶手势与性能验收）。
 
 ## blake-ui-motion
 
@@ -12,7 +12,7 @@
 | 现有项目重构 | 用 blake-ui-motion 大胆重构这个页面，保留全部业务，先展示高完成度交互预览与新旧对比。 |
 | 已有定稿 | 用 blake-ui-motion 按已确认的设计与动效直接实现，保留业务并实测。 |
 
-[主技能](skills/blake-ui-motion/SKILL.md) · [交互动效实验室（下载后本地打开）](skills/blake-ui-motion/assets/motion-lab.html) · [项目经验（独立、按需引用）](projects/blake-checkin/README.md)
+[主技能](skills/blake-ui-motion/SKILL.md) · [交互动效实验室（下载后本地打开）](skills/blake-ui-motion/assets/motion-lab.html) · [物质转移原语（下载后本地打开）](skills/blake-ui-motion/assets/material-transfer.html) · [项目经验（独立、按需引用）](projects/blake-checkin/README.md)
 
 ## 安装与更新
 
